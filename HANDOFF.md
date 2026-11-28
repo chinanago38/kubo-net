@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-11-29 本文をカード・表・流れの図の形に組み替えた（tools/design.py と assets/design.css。本文の字は変えていない）。次：スマホの見え方の確かめ。
 - 2026-11-27 本文の節に米軍の公式写真（米政府の著作物・tools/photos/section.tsv）を 11 枚置いた。文字だけの節の残り 3。次：新しい面は seo-system/tools/gh-grow.js が同じように置く。
 - 2026-11-27 トップの絵が古い見た目の指定でも切れないようにした。次：なし。
 - 2026-11-27 写真カードと「要点の箱・手順・よくある質問」の見た目を足し、Commons の自由ライセンスの写真を 1 面に割り当てた（tools/photos/picked.tsv）。次：面の追加と箱の追記は seo-system/tools/gh-grow.js。

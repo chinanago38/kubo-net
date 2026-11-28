@@ -7,9 +7,11 @@ import sys, glob, html, os, re, datetime
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import design
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://xn--3owz62a.net"
-CSS_VER = "20261127l"
+CSS_VER = "20261129a"
 AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1061443138303693" crossorigin="anonymous"></script>'
 NAV = [("米海軍の空母", "/us/"), ("ジョージ・ワシントン", "/us/gw/"), ("中国の空母", "/cn/")]
 SECTION_NAME = {"us": ("米海軍の空母", "/us/"), "cn": ("中国の空母", "/cn/")}
@@ -505,6 +507,7 @@ def render(url, title, desc, body):
         main = main[:j] + gal + main[j:] if j >= 0 else main + gal
     main = sections.insert(url, main)
     nav = "".join(f'<a href="{u}">{t}</a>' for t, u in NAV if os.path.exists(os.path.join(ROOT, u.strip("/"), "index.html")) )
+    main = design.apply(url, main)
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -518,6 +521,7 @@ def render(url, title, desc, body):
 <meta property="og:type" content="{'website' if url == '/' else 'article'}">
 <meta property="og:url" content="{DOMAIN}{url}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
+<link rel="stylesheet" href="/assets/design.css?v={CSS_VER}">
 {AD}
 </head>
 <body>
