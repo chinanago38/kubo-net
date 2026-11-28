@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import design
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://xn--3owz62a.net"
-CSS_VER = "20261129b"
+CSS_VER = "20261129d"
 AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1061443138303693" crossorigin="anonymous"></script>'
 NAV = [("米海軍の空母", "/us/"), ("ジョージ・ワシントン", "/us/gw/"), ("中国の空母", "/cn/")]
 SECTION_NAME = {"us": ("米海軍の空母", "/us/"), "cn": ("中国の空母", "/cn/")}
@@ -333,7 +333,7 @@ def navy_block(n, heading):
         else:
             pic = '<span class="noimg">⚓</span>'
         title = f'<b>{esc(jt)}</b><small class="en">原文：{esc(en)}</small>' if jt else f'<b>{esc(en)}</b><small class="en">日本語訳は準備中</small>'
-        cards.append(f'<a class="news-card" href="{esc(i["link"])}" target="_blank" rel="noopener"><div class="pic">{pic}</div>'
+        cards.append(f'<a class="news-card" href="{esc(i["link"])}" target="_blank" rel="noopener">'
                      f'<div class="txt"><span class="meta">{esc(i["date"])}　{esc(ships)}</span>{title}</div></a>')
     upd = esc(d.get("updated", "").replace("T", " ").replace("Z", " UTC"))
     return (f'<section class="block"><h2>{esc(heading)}</h2><p class="lead">米海軍の公式サイト（navy.mil）のニュースのうち、空母に関係するものを6時間ごとに自動で取り込んでいます。'

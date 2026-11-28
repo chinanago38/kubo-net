@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-11-29 全面の写真を目で点検して差し替え（tools/design/curate.json）。米海軍ニュースの自動の写真は外し、トップに早見表と質問の節を足した（3,000字以上）。次：足す面は curate.json に写真を書く。
 - 2026-11-29 メニューの面（運営の5面）に Wikimedia Commons の写真を置き、配色・見出し・メニュー・フッターを作り直した（e708e56・割り当ては tools/design/photos.json）。次：画像の webp 化は取り込みの許可の後。
 - 2026-11-29 本文をカード・表・流れの図の形に組み替えた（tools/design.py と assets/design.css。本文の字は変えていない）。次：スマホの見え方の確かめ。
 - 2026-11-27 本文の節に米軍の公式写真（米政府の著作物・tools/photos/section.tsv）を 11 枚置いた。文字だけの節の残り 3。次：新しい面は seo-system/tools/gh-grow.js が同じように置く。
