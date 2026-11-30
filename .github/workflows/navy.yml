@@ -16,5 +16,32 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Update navy.mil carrier news"
-          git pull --rebase origin main && git push
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update navy.mil carrier news"
+          git pull --rebase origin main
+          BASE=$(git rev-parse FETCH_HEAD)
+          git push
+          git -c core.quotePath=false diff --name-only --diff-filter=AMR "$BASE" HEAD -- "*.html" > "$RUNNER_TEMP/pages.txt"
+      - name: IndexNow (changed pages only)
+        # 自動の push では indexnow.yml が動かないので、変わった公開の面だけをここで送る（失敗しても公開は止めない）
+        continue-on-error: true
+        run: |
+          [ -s "$RUNNER_TEMP/pages.txt" ] || exit 0
+          [ -n "$DRY" ] || sleep 120
+          node - <<'JS'
+          const fs = require('fs');
+          const wf = fs.readFileSync('.github/workflows/indexnow.yml', 'utf8');
+          const pick = (k) => wf.match(new RegExp('^ *' + k + '=(.+)$', 'm'))[1].trim();
+          const host = pick('HOST'), key = pick('KEY');
+          const locs = new Set([...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<[/]loc>/g)].map((m) => m[1].trim()));
+          const urls = [];
+          for (const f of fs.readFileSync(process.env.RUNNER_TEMP + '/pages.txt', 'utf8').split('\n').filter(Boolean)) {
+            const url = 'https://' + host + '/' + f.replace(/(^|[/])index[.]html$/, '$1');
+            const head = fs.readFileSync(f, 'utf8').split(/<body/i)[0];
+            const canon = (head.match(/<link[^>]+rel="canonical"[^>]*>/i) || [''])[0].match(/href="([^"]+)"/);
+            if (locs.has(url) && !/<meta[^>]+noindex/i.test(head) && !/http-equiv="?refresh/i.test(head) && (!canon || canon[1] === url)) urls.push(url);
+          }
+          console.log('IndexNow ' + urls.length + ' pages' + (process.env.DRY ? ' (dry) ' + urls.join(' ') : ''));
+          if (urls.length && !process.env.DRY) fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host, key, keyLocation: 'https://' + host + '/' + key + '.txt', urlList: urls }) })
+            .then((r) => { console.log('IndexNow HTTP ' + r.status); if (![200, 202].includes(r.status)) process.exitCode = 1; });
+          JS
