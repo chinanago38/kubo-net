@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-07T08:36Z",
+ "updated": "2026-12-08T02:19Z",
  "source": "U.S. Navy (navy.mil) official RSS",
  "items": [
+  {
+   "date": "2026-12-07",
+   "title": "Navy successfully tests adaptable deck launcher with Evolved SeaSparrow Missile",
+   "summary": "Milestone advances development of shipboard launching capability designed to double ESSM capacity aboard aircraft carriers and amphibious assault ships.",
+   "link": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4670019/navy-successfully-tests-adaptable-deck-launcher-with-evolved-seasparrow-missile/",
+   "kind": "news",
+   "ships": [],
+   "image": "https://media.defense.gov/2026/Dec/07/2004041162/600/400/0/260715-O-HP119-6368.JPG"
+  },
   {
    "date": "2026-11-23",
    "title": "U.S. Ambassador visits USS George Washington",
