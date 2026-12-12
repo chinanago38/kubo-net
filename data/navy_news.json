@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-11T15:25Z",
+ "updated": "2026-12-12T09:46Z",
  "source": "U.S. Navy (navy.mil) official RSS",
  "items": [
+  {
+   "date": "2026-12-11",
+   "title": "USS Milius Returns to Yokosuka Concluding Operational Deployment Supporting Operation Epic Fury",
+   "summary": "YOKOSUKA, Japan &ndash; Arleigh Burke-class guided-missile destroyer USS Milius (DDG 69) returned to Commander, Fleet Activities Yokosuka, Japan, Dec. 11, 2026, following a 10-month patrol in support of multiple Carrier Strike Groups (CSG), including CSG 3 and CSG 5, to the U.S. 5th Fleet and U.S. 7",
+   "link": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4673716/uss-milius-returns-to-yokosuka-concluding-operational-deployment-supporting-ope/",
+   "kind": "news",
+   "ships": [],
+   "image": "https://media.defense.gov/2026/Dec/11/2004043637/600/400/0/261211-N-CL550-1390.JPG"
+  },
   {
    "date": "2026-12-07",
    "title": "Navy successfully tests adaptable deck launcher with Evolved SeaSparrow Missile",
