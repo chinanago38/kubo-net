@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-14 ファビコンをちんあなご（2匹）に統一（台帳238・favicon.ico と apple-touch-icon.png を追加）。次：Google の読み直し待ち。
 - 2026-11-29 全ページ共通のフッターの右端に、ちんあなごマーク（assets/chinanago-mark.webp・透明つき・白い細い縁・PC 80px／スマホ 64px・alt「ちんあなご編集部のマーク」）。運営の5面は写真なし（米軍.com と同じ形・tools/design/curate.json でその面を空にした＝写真を足さない）。
 - 2026-11-29 全面の写真を目で点検して差し替え（tools/design/curate.json）。米海軍ニュースの自動の写真は外し、トップに早見表と質問の節を足した（3,000字以上）。次：足す面は curate.json に写真を書く。
 - 2026-11-29 メニューの面（運営の5面）に Wikimedia Commons の写真を置き、配色・見出し・メニュー・フッターを作り直した（e708e56・割り当ては tools/design/photos.json）。次：画像の webp 化は取り込みの許可の後。
