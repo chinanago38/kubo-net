@@ -1,7 +1,18 @@
 {
- "updated": "2026-12-14T14:32Z",
+ "updated": "2026-12-15T14:11Z",
  "source": "U.S. Navy (navy.mil) official RSS",
  "items": [
+  {
+   "date": "2026-12-14",
+   "title": "USS Abraham Lincoln Arrives in Bremerton for DPIA",
+   "summary": "Nimitz-class aircraft carrier USS Abraham Lincoln (CVN 72) arrived at Naval Base Kitsap in Bremerton, Washington, Dec. 12, 2026, conducting a scheduled change of home port in order to conduct a long-planned Docking Planned Incremental Availability (DPIA) at Puget Sound Naval Shipyard &amp; Intermedi",
+   "link": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4677386/uss-abraham-lincoln-arrives-in-bremerton-for-dpia/",
+   "kind": "news",
+   "ships": [
+    "CVN 72"
+   ],
+   "image": ""
+  },
   {
    "date": "2026-12-11",
    "title": "USS Milius Returns to Yokosuka Concluding Operational Deployment Supporting Operation Epic Fury",
