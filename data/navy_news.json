@@ -1,7 +1,40 @@
 {
- "updated": "2026-12-16T08:42Z",
+ "updated": "2026-12-16T21:15Z",
  "source": "U.S. Navy (navy.mil) official RSS",
  "items": [
+  {
+   "date": "2026-12-16",
+   "title": "USNS Henry J. Kaiser earns Presidential Unit Citation for Abraham Lincoln Carrier Strike Group support",
+   "summary": "SAN DIEGO &mdash; Military Sealift Command fleet replenishment oiler USNS Henry J. Kaiser (T-AO 187) received the Presidential Unit Citation during an award ceremony aboard the ship at Naval Air Station North Island today.",
+   "link": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4679692/usns-henry-j-kaiser-earns-presidential-unit-citation-for-abraham-lincoln-carrie/",
+   "kind": "news",
+   "ships": [
+    "CVN 72"
+   ],
+   "image": "https://media.defense.gov/2026/Dec/16/2004046370/600/400/0/261215-N-WD133-1622.JPG"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "George Washington Carrier Strike Group Returns to Yokosuka After U.S. 7th, 5th Fleet Operations",
+   "summary": "YOKOSUKA, Japan &mdash; The U.S. Navy&rsquo;s only forward-deployed aircraft carrier Nimitz-class aircraft carrier USS George Washington (CVN 73), returned to Yokosuka, Japan following a seven-month deployment to the U.S. 7th and 5th fleet areas of operations, Dec. 12, 2026.",
+   "link": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4678296/george-washington-carrier-strike-group-returns-to-yokosuka-after-us-7th-5th-fle/",
+   "kind": "news",
+   "ships": [
+    "CVN 73"
+   ],
+   "image": "https://media.defense.gov/2026/Dec/14/2004045177/600/400/0/261212-N-TT540-1069.JPG"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "USS Abraham Lincoln Arrives in Bremerton for DPIA",
+   "summary": "Nimitz-class aircraft carrier USS Abraham Lincoln (CVN 72) arrived at Naval Base Kitsap in Bremerton, Washington, Dec. 12, 2026, conducting a scheduled change of home port in order to conduct a long-planned Docking Planned Incremental Availability (DPIA) at Puget Sound Naval Shipyard &amp; Intermedi",
+   "link": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4678328/uss-abraham-lincoln-arrives-in-bremerton-for-dpia/",
+   "kind": "news",
+   "ships": [
+    "CVN 72"
+   ],
+   "image": "https://media.defense.gov/2026/Dec/14/2004045184/600/400/0/261212-N-PT073-1056.JPG"
+  },
   {
    "date": "2026-12-14",
    "title": "USS Abraham Lincoln Arrives in Bremerton for DPIA",
