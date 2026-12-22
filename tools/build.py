@@ -334,7 +334,7 @@ def navy_block(n, heading):
             pic = f'<img src="{esc(gw[1])}" alt="{esc(gw[6])}" loading="lazy" decoding="async"><span class="credit">参考写真：{esc(gw[3])} / {esc(gw[4])}</span>'
         else:
             pic = '<span class="noimg">⚓</span>'
-        title = f'<b>{esc(jt)}</b><small class="en">原文：{esc(en)}</small>' if jt else f'<b>{esc(en)}</b><small class="en">日本語訳は準備中</small>'
+        title = f'<b>{esc(jt)}</b><small class="en">原文：{esc(en)}</small>' if jt else f'<b>{esc(en)}</b><small class="en">英語の原文のまま掲載</small>'
         cards.append(f'<a class="news-card" href="{esc(i["link"])}" target="_blank" rel="noopener">'
                      f'<div class="txt"><span class="meta">{esc(i["date"])}　{esc(ships)}</span>{title}</div></a>')
     upd = esc(d.get("updated", "").replace("T", " ").replace("Z", " UTC"))

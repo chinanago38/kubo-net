@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-22 AdSense 申請準備：米海軍の事実資料から8面を追加（/us/ superhornet・e2hawkeye・growler・mh60seahawk・mq25stingray・aim9x・essm・closein）。ニュースの「日本語訳は準備中」を「英語の原文のまま掲載」に変えた。次：本番の点検と IndexNow。
 - 2026-12-14 GA4（G-MZ9BLN6CD3）を全部の面に入れ、プライバシーの文を GA4 を使う形に直して公開した（tools/build.py も直した・IndexNow は送っていない・台帳237）。次：数字が届くかを GA4 で確かめる。
 - 2026-12-14 ファビコンをちんあなご（2匹）に統一（台帳238・favicon.ico と apple-touch-icon.png を追加）。次：Google の読み直し待ち。
 - 2026-11-29 全ページ共通のフッターの右端に、ちんあなごマーク（assets/chinanago-mark.webp・透明つき・白い細い縁・PC 80px／スマホ 64px・alt「ちんあなご編集部のマーク」）。運営の5面は写真なし（米軍.com と同じ形・tools/design/curate.json でその面を空にした＝写真を足さない）。
