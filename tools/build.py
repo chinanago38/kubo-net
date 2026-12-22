@@ -205,16 +205,19 @@ def related_cards(url):
     if not seg[0] or seg[0] not in SECTION_NAME: return ""
     d = seg[0]
     cards = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "tools", "content", f"{d}__*.html"))):
+    files = sorted(glob.glob(os.path.join(ROOT, "tools", "content", f"{d}__*.html")))
+    me = [i for i, f in enumerate(files) if url_of(f) == url]
+    if me: files = files[me[0] + 1:] + files[:me[0]]
+    for f in files:
         u = url_of(f)
         if u == url: continue
         if '<section class="sources">' not in open(f, encoding="utf-8").read(): continue
         b = open(f, encoding="utf-8").read().split("\n", 2)
         m = re.search(r"<h1>(.*?)</h1>", b[2], re.S)
         dm = re.search(r'content="([^"]*)"', b[1]); dtext = html.unescape(dm.group(1)) if dm else strip(b[1])
-        cards.append(f'<a class="card" href="{u}"><strong>{esc(strip(m.group(1)) if m else u)}</strong><small>{esc(dtext[:60])}…</small></a>')
+        cards.append(f'<a class="card" href="{u}"><strong>{esc(strip(m.group(1)) if m else u)}</strong><small>{esc(dtext[:26])}…</small></a>')
     if not cards: return ""
-    return f'<h2>{SECTION_NAME[d][0]}のほかのページ</h2><div class="cards">{"".join(cards[:9])}</div>\n'
+    return f'<h2>{SECTION_NAME[d][0]}のほかのページ</h2><div class="cards">{"".join(cards[:6])}</div>\n'
 
 def figure_for(url):
     return ""
