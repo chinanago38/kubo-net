@@ -9,13 +9,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import design
+import jikkyo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://xn--3owz62a.net"
 CSS_VER = "20261129e"
 # GA4（このサイトの登録・2026-12-14 台帳237）
 GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-MZ9BLN6CD3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MZ9BLN6CD3');</script>"""
 AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1061443138303693" crossorigin="anonymous"></script>'
-NAV = [("米海軍の空母", "/us/"), ("ジョージ・ワシントン", "/us/gw/"), ("中国の空母", "/cn/")]
+NAV = [("実況タイムライン", "/jikkyo/"), ("米海軍の空母", "/us/"), ("ジョージ・ワシントン", "/us/gw/"), ("中国の空母", "/cn/")]
 SECTION_NAME = {"us": ("米海軍の空母", "/us/"), "cn": ("中国の空母", "/cn/")}
 
 def esc(s): return html.escape(s, quote=True)
@@ -495,7 +496,7 @@ def render(url, title, desc, body):
         crumbs.append((strip(m.group(1)) if m else title, None))
     crumb = " › ".join(f'<a href="{u}">{esc(t)}</a>' if u else esc(t) for t, u in crumbs)
     if url == "/":
-        hero = top_hero(body) + navy_block(8, "米空母の最新の動き（米海軍の公式発表）") + photo_wall()
+        hero = top_hero(body) + "<!--JKSLOT-->" + photo_wall()
     if url == "/calendar/":
         body = link_garrisons(archive_rows(body))
     body = ul_to_cards(body)
@@ -503,16 +504,18 @@ def render(url, title, desc, body):
     if url == "/cn/":
         k = main.find('<section class="block"><h2>防衛省はどう見ているか')
         main = main[:k] + js_block() + main[k:] if k >= 0 else main + js_block()
-    if url == "/us/":
-        k = main.find('<section class="sources block">')
-        nb = navy_block(20, "米空母の最新の公式発表（navy.mil）")
-        main = main[:k] + nb + main[k:] if k >= 0 else main + nb
     if gal:
         j = main.find('<section class="sources block">')
         main = main[:j] + gal + main[j:] if j >= 0 else main + gal
     main = sections.insert(url, main)
     nav = "".join(f'<a href="{u}">{t}</a>' for t, u in NAV if os.path.exists(os.path.join(ROOT, u.strip("/"), "index.html")) )
+    if url in ("/us/", "/us/gw/", "/cn/"):
+        ks = [x for x in (main.find('<div class="block lead-block">'), main.find('<section')) if x >= 0]; k = min(ks) if ks else -1
+        main = main[:k] + "<!--JKSLOT-->" + main[k:] if k >= 0 else main + "<!--JKSLOT-->"
     main = design.apply(url, main)
+    head_jk = ""
+    if "<!--JKSLOT-->" in main:
+        main = main.replace("<!--JKSLOT-->", jikkyo.top(url)); head_jk = jikkyo.HEAD
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -526,7 +529,7 @@ def render(url, title, desc, body):
 <meta property="og:type" content="{'website' if url == '/' else 'article'}">
 <meta property="og:url" content="{DOMAIN}{url}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
-<link rel="stylesheet" href="/assets/design.css?v={CSS_VER}">
+<link rel="stylesheet" href="/assets/design.css?v={CSS_VER}">{head_jk}
 {AD}
 {GA}
 </head>
@@ -544,10 +547,22 @@ def render(url, title, desc, body):
   <p>{" ・ ".join(f'<a href="{u}">{t}</a>' for t, u in [("トップ", "/")] + NAV)}</p>
   <p><a href="/operator/">運営者情報</a> ・ <a href="/editorial-policy/">編集方針</a> ・ <a href="/contact/">お問い合わせ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/disclaimer/">免責事項</a></p>
   <p>© 2026 空母.net</p>
-</div><a class="mark-top" href="/" aria-label="トップへ" style="display:block;flex:none;margin:0;padding:0;border:0;background:none;line-height:0"><img class="mark" src="/assets/chinanago-mark.webp" width="80" height="80" alt="ちんあなご編集部のマーク" loading="lazy" decoding="async"></a></div></footer>
+</div><a class="mark-top" href="/" aria-label="トップへ" style="display:block;flex:none;margin:0;padding:0;border:0;background:none;line-height:0"><img class="mark" src="/assets/chinanago-mark.webp" width="80" height="80" alt="ちんあなご編集部のマーク" loading="lazy" decoding="async"></a></div></footer>{jikkyo.flags_tags() if url == "/" else ""}
 </body>
 </html>
 """
+
+def jikkyo_page():
+    import json
+    title, desc, ld, body = jikkyo.page()
+    base = render("/__jk/", title, desc, "<p></p>")
+    base = base.replace(f"{DOMAIN}/__jk/", f"{DOMAIN}/jikkyo/")
+    a, b = base.index('<main><div class="wrap">'), base.index('</div></main>')
+    base = base[:a] + '<main><div class="wrap">\n  <div class="crumb"><a href="/">空母.net</a> › 実況タイムライン</div>\n' + body + base[b:]
+    base = base.replace("</head>", jikkyo.HEAD + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>')
+    os.makedirs(os.path.join(ROOT, "jikkyo"), exist_ok=True)
+    open(os.path.join(ROOT, "jikkyo", "index.html"), "w", encoding="utf-8").write(base)
+    open(os.path.join(ROOT, "jikkyo", "feed.xml"), "w", encoding="utf-8").write(jikkyo.feed())
 
 def main():
     urls = []
@@ -562,6 +577,8 @@ def main():
         desc = html.unescape(dm.group(1)) if dm else strip(lines[1])
         open(out, "w", encoding="utf-8").write(render(url, html.unescape(title), desc, lines[2]))
         urls.append(url)
+    jikkyo_page()
+    urls.append("/jikkyo/")
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
@@ -577,3 +594,5 @@ if __name__ == "__main__":
     # 2026-12-23 見えるパンくず（class="pkz"）と構造化データ（id="pkz-ld"）を、作り直したページに git の HEAD の版から写す（消さない）。node が無い時は飛ばす
     import os as _os, subprocess as _sp, shutil as _sh
     if _sh.which("node"): _sp.run(["node", "-e", "require('./tools/pkz-keep.js').fromGit(process.cwd(), '.')"], cwd=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), check=False)
+    # 2026-12-27 3段ヘッダーと行事のメニュー（実況の14・15点目）
+    if _sh.which("node"): _sp.run(["node", "tools/ev15/apply.js"], cwd=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), check=False)
