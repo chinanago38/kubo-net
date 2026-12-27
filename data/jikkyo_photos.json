@@ -98,13 +98,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_030829-N-5952R-001_Flight_deck_crew_members_of_the_nuclear_powered_aircraft-carrier_USS_Enterprise_(CVN_65)_conduct_a_barricade_drill.jpg"
  },
  {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/US_Navy_080927-N-7981E-800_ailors_assigned_to_the_aircraft_carrier_USS_Abraham_Lincoln_%28CVN_72%29_and_Carrier_Air_Wing_%28CVW%29_2_participate_in_a.jpg/1280px-US_Navy_080927-N-7981E-800_ailors_assigned_to_the_aircraft_carrier_USS_Abraham_Lincoln_%28CVN_72%29_and_Carrier_Air_Wing_%28CVW%29_2_participate_in_a.jpg",
-  "alt": "飛行甲板に人文字を描く空母エイブラハム・リンカーン（2008年9月）",
-  "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class James R. Ev",
-  "license": "パブリックドメイン",
-  "page": "https://commons.wikimedia.org/wiki/File:US_Navy_080927-N-7981E-800_ailors_assigned_to_the_aircraft_carrier_USS_Abraham_Lincoln_(CVN_72)_and_Carrier_Air_Wing_(CVW)_2_participate_in_a.jpg"
- },
- {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/USS_Gerald_R._Ford_%28CVN-78%29_and_TCG_Anadolu_%28L-400%29_in_the_Mediterranean_Sea_21_August_2023.jpg/960px-USS_Gerald_R._Ford_%28CVN-78%29_and_TCG_Anadolu_%28L-400%29_in_the_Mediterranean_Sea_21_August_2023.jpg",
   "alt": "地中海でトルコの強襲揚陸艦と並ぶ空母ジェラルド・R・フォード（2023年8月）",
   "author": "Mass Communication Specialist 2nd Class Jackson Adkins",
@@ -152,5 +145,12 @@
   "author": "日本防衛省・統合幕僚監部",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:A_PLAN_Shenyang_J-15_carrier-based_fighter_aircraft_is_taking_off_from_Chinese_aircraft_carrier_PLANS_Shandong_(CV-17)_20230410.jpg"
+ },
+ {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Aircraft_Carrier_Liaoning_CV-16.jpg/1280px-Aircraft_Carrier_Liaoning_CV-16.jpg",
+  "alt": "香港の海に停泊する中国の空母「遼寧」（2017年7月）",
+  "author": "Baycrest",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Aircraft_Carrier_Liaoning_CV-16.jpg"
  }
 ]
