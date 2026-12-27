@@ -32,7 +32,7 @@ def rows():
         if not ships:
             ships = [h for h, n in (("CVN 68", "Nimitz"), ("CVN 72", "Abraham Lincoln")) if n in i["title"]]
         label = "・".join(NAMES.get(h, h) for h in ships) or "空母打撃群の関係"
-        h = j["h"] if j else f"{label}についての米海軍の発表（日本語の見出しは準備中）"
+        h = j["h"] if j else f"{label}についての米海軍の発表"
         t = i["title"]
         kind = "out" if re.search(r"depart|begins move", t, re.I) else "in" if re.search(r"arriv|return", t, re.I) else "news"
         out.append({"date": i["date"], "ships": ships, "label": label, "kind": kind, "h": h, "s": j["s"] if j else "", "en": html.unescape(t),
