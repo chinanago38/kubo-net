@@ -1,0 +1,38 @@
+.jkc-box{background:#fff;border-radius:24px;box-shadow:0 8px 28px rgba(16,45,80,.10);padding:22px 20px 24px;margin:22px 0;position:relative;overflow:hidden}
+.jkc-box:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:radial-gradient(14px 10px at 14px 0,#1d5f9e 98%,transparent) 0 0/28px 14px repeat-x;opacity:.9}
+.jkc-box h2,.block .jkc-box h2{font-size:1.24rem;line-height:1.5;margin:10px 0 10px;padding:0;border:0;background:none;color:#10294a}
+.jkc-box p{margin:8px 0}
+.jkc-now ul{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.jkc-now li{background:linear-gradient(150deg,#eef6ff,#dcecfb);border-radius:20px 20px 20px 6px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.jkc-now li.cn{background:linear-gradient(150deg,#fff3ec,#fde4d6)}
+.jkc-now li b{font-size:1rem}.jkc-now li b i{font-style:normal;font-size:.75rem;margin-left:6px;background:#10294a;color:#fff;border-radius:99px;padding:1px 8px}
+.jkc-now li span{font-weight:800;color:#0d3d6e;line-height:1.5}
+.jkc-now li em{font-style:normal;font-size:.82rem;color:#4a5d70}.jkc-now li small{font-size:.8rem;line-height:1.5;border-top:1px dashed #9ab;padding-top:4px}
+.jkc-note{font-size:.85rem;color:#4a5d70}
+ol.jkc-log{list-style:none;margin:12px 0 0;padding:0}
+li.jkc-row{margin:0 0 12px;padding:12px 14px;border-radius:20px;background:#f5f8fc;min-width:0;overflow-wrap:anywhere}
+li.jkc-row.k-in{background:#eef8f1}li.jkc-row.k-out{background:#fff7e8}li.jkc-row.k-cn{background:#fdf0ec}
+.jkc-d{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.84rem}
+.jkc-i{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#10294a;color:#fff;align-items:center;justify-content:center}.jkc-i svg{width:21px;height:21px}
+.k-in .jkc-i{background:#1d7a4c}.k-out .jkc-i{background:#b26a00}.k-cn .jkc-i{background:#a8382a}
+.jkc-d time{font-weight:900}.jkc-s{background:#fff;border-radius:99px;padding:1px 10px;font-weight:700}
+li.jkc-row h3{font-size:1.04rem;line-height:1.55;margin:8px 0 4px;padding:0;border:0;background:none;color:#14232d}
+li.jkc-row p{margin:4px 0;font-size:.93rem}.jkc-en{font-size:.78rem!important;color:#5a6b76;line-height:1.5}
+.jkc-ph{margin:0}figure.jk-ph{margin:10px 0 6px}figure.jk-ph img{width:100%;max-width:440px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
+figure.jk-ph figcaption{font-size:.72rem;color:#5a6b76;line-height:1.5;margin-top:4px}
+.jkc-l{display:flex;flex-wrap:wrap;gap:8px}
+.jkc-l a,.jkc-go a,.jkc-btn a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(16,45,80,.14);text-decoration:none;font-weight:800;font-size:.86rem;line-height:1.35;color:#0d3d6e}
+.jkc-go{text-align:center}.jkc-go a{background:#c8102e;color:#fff;font-size:1rem;min-height:50px;padding:6px 24px}
+.jkc-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:900;color:#0d3d6e}
+.jkc-more>summary{justify-content:center;background:#e8f0fa;border-radius:99px;margin-top:4px}
+#tsuki-matome li{font-size:.9rem;line-height:1.6;margin:4px 0}
+.jkc-q .q{font-size:1.1rem;font-weight:900}
+#jk-kotoba dt{font-weight:900;margin-top:10px}#jk-kotoba dd{margin:2px 0 0}
+.jkc-hero{border-radius:28px;overflow:hidden;background:#10294a;color:#fff;margin:14px 0 0;box-shadow:0 10px 30px rgba(16,45,80,.2)}
+.jkc-hero img{display:block;width:100%;height:auto;animation:jkcfloat 7s ease-in-out infinite}
+@keyframes jkcfloat{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.08) translateY(-10px) rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){.jkc-hero img{animation:none}}
+.jkc-hero>div{position:relative;padding:14px 18px 20px;background:#10294a}.jkc-hero h1{margin:0;color:#fff;font-size:1.6rem;line-height:1.4}.jkc-hero p{margin:6px 0;color:#e3f0ff}
+.jkc-btn{display:flex;flex-wrap:wrap;gap:8px}
+#jk-now,#jk-log,#tsuki-matome{scroll-margin-top:70px}
+@media(min-width:1000px){ol.jkc-log{columns:1}figure.jk-ph{float:right;width:300px;margin:0 0 8px 16px}li.jkc-row{display:flow-root}}
