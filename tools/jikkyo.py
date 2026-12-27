@@ -51,7 +51,23 @@ def rows():
                     "s": "防衛省・統合幕僚監部が公表した、中国海軍の艦艇の動きです。くわしい日時と海域は公式の資料にあります。", "en": "",
                     "src": ("防衛省・統合幕僚監部の発表（公表日）", i["url"]), "key": i["url"]})
     out.sort(key=lambda r: r["date"], reverse=True)
-    return out
+    return dedupe(out)
+
+def dedupe(out):
+    """同じ出来事を1行にする：同じ英語の題の配信し直し・横須賀市の行と同じ入出港の米海軍の発表"""
+    day = lambda r: datetime.date.fromisoformat(r["date"]).toordinal()
+    city = [r for r in out if not r["en"] and "CN" not in r["ships"]]
+    seen, keep = [], []
+    for r in out:
+        if r["en"]:
+            if any(x["en"].lower() == r["en"].lower() and abs(day(x) - day(r)) <= 5 for x in seen): continue
+            seen.append(r)
+            c = next((x for x in city if x["kind"] == r["kind"] and r["kind"] in ("in", "out") and set(x["ships"]) & set(r["ships"])
+                      and "横須賀" in x["h"] and "Yokosuka" in r["en"] and abs(day(x) - day(r)) <= 4), None)
+            if c:
+                c["more"] = r["src"]; continue
+        keep.append(r)
+    return keep
 
 def pick(R, url):
     if url == "/us/gw/": return [r for r in R if "CVN 73" in r["ships"]]
@@ -70,7 +86,11 @@ def assign_photos(R):
     for r in R:
         p = None
         if "CN" in r["ships"]:
-            p = next((q for n in ("福建", "山東") if n in r["label"] + r["h"] for q in [take(n)] if q), None) or take("002型")
+            # 写真の艦と行の艦をそろえる（002型＝山東）。合う写真が無ければ付けない
+            for n, keys in (("福建", ("福建",)), ("山東", ("山東", "002型")), ("遼寧", ("遼寧",))):
+                if n in r["label"] + r["h"]:
+                    p = next((q for k in keys for q in [take(k)] if q), None)
+                    if p: break
         else:
             for s in r["ships"]:
                 if s in words:
@@ -86,8 +106,9 @@ def li(r, PH, url):
     fig = (f'<figure class="jk-ph"><img src="{e(p["src"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async"><figcaption>資料写真：{e(p["alt"])}　{e(p["author"])}／<a href="{e(p["page"])}" rel="noopener" target="_blank">Wikimedia Commons</a>（{e(p["license"])}）</figcaption></figure>') if p else ""
     en = f'<p class="jkc-en" lang="en">原文：{e(r["en"])}</p>' if r["en"] else ""
     s = f'<p>{e(r["s"])}</p>' if r["s"] else ""
+    more = f'<a class="jkc-u" href="{e(r["more"][1])}" target="_blank" rel="noopener">公式：{e(r["more"][0])}</a>' if r.get("more") else ""
     return (f'<li class="jkc-row k-{r["kind"]}"><div class="jkc-d"><span class="jkc-i">{icon(r["kind"])}</span><time datetime="{r["date"]}">{jd(r["date"])}</time><span class="jkc-s">{e(r["label"])}</span></div>'
-            f'<h3>{e(r["h"])}</h3>{s}{en}{fig}<p class="jkc-l"><a class="jkc-u" href="{e(r["src"][1])}" target="_blank" rel="noopener">公式：{e(r["src"][0])}</a>'
+            f'<h3>{e(r["h"])}</h3>{s}{en}{fig}<p class="jkc-l"><a class="jkc-u" href="{e(r["src"][1])}" target="_blank" rel="noopener">公式：{e(r["src"][0])}</a>{more}'
             f'<a class="jkc-in" href="{inner[0]}">{inner[1]} ›</a></p></li>')
 
 def log(R, PH, url, show=10):
