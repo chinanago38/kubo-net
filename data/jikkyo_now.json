@@ -1,0 +1,8 @@
+[
+{"ship":"CVN 73","name":"ジョージ・ワシントン","place":"横須賀に入港","date":"2026-12-12","by":"横須賀市","url":"https://www.city.yokosuka.kanagawa.jp/0525/nagekomi/1212gw.html","seen":"2026-12-15"},
+{"ship":"CVN 72","name":"エイブラハム・リンカーン","place":"アメリカ・ワシントン州ブレマートンに到着","date":"2026-12-12","by":"米海軍","url":"https://www.navy.mil/Press-Office/News-Stories/","seen":"2026-12-21","match":"arrives-in-bremerton"},
+{"ship":"CVN 68","name":"ニミッツ","place":"バージニア州ノーフォークに帰港","date":"2026-11-09","by":"米海軍","match":"nimitz-trains","seen":"2026-11-09"},
+{"ship":"CVN 71","name":"セオドア・ルーズベルト","place":"横須賀に寄港（10月16日〜19日）","date":"2026-10-19","by":"横須賀市","url":"https://www.city.yokosuka.kanagawa.jp/0535/kithitai/07/documents/0702.pdf","seen":"2026-10-19"},
+{"ship":"CVN 77","name":"ジョージ・H・W・ブッシュ","place":"タイ（プーケット）の寄港を終えて出発","date":"2026-10-09","by":"米海軍","match":"departs-thailand","seen":"2026-10-09","note":"日付は配信日"},
+{"ship":"CVN 75","name":"ハリー・S・トルーマン","place":"ノーフォークを出て、改修先のニューポート・ニューズ造船所へ","date":"2026-09-30","by":"米海軍","match":"begins-move","seen":"2026-10-01"}
+]
