@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-28 訳の無い記事の見出しは「〜についての米海軍の発表」に。訳は PC の D:/claudecode-work/kubo-jikkyo/yaku.js（毎時の koe-all.js から・無料AI＋原文との照らし合わせ・data/jikkyo_ja.json に足す）。次：なし。
 - 2026-12-27 実況タイムラインを入れて公開：/jikkyo/（54行）＋トップ・/us/・/us/gw/・/cn/ の「いまどこ？」と実況。作る所＝tools/jikkyo.py（build.py から）・tools/ev15/（3段ヘッダー）・data/jikkyo_*.json（新しい記事の日本語の見出しは jikkyo_ja.json に足す。無い間は「準備中」）。投票・コメント・通知はプライバシーの文の OK 待ち（data/jikkyo_flags.json）。次：文の OK、新しい記事の訳。
 - 2026-12-23 フッターのちんあなご編集部のマークに、トップ（/）へのリンク（class="mark-top"・読み上げ「トップへ」）を付けた（運営者の OK・作る元と本番の全ページ・大きさと位置は同じ）。次：なし
 - 2026-12-23 全ページに見えるパンくず（帯のすぐ下）と構造化データ（BreadcrumbList・WebPage、トップは WebSite・Organization）を入れた。印は class="pkz"・id="pkz-css"・id="pkz-ld"＝作り直しで消さない（build.js の最後で写す・push-files も写す）。道具と使い方：PC の D:/claudecode-work/pankuzu-1222/progress.md。次：なし。
